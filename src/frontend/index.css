@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Playfair Display ── */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Fraunces (display/headings) ── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Crimson Pro (body) ── */
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/assets/fonts/CrimsonPro-VariableFont_wght.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1.5rem;
+
+    /* ── Romantic Pink Palette ── */
+    --background: 0.97 0.015 355;
+    --foreground: 0.22 0.055 355;
+
+    --card: 0.99 0.008 355;
+    --card-foreground: 0.22 0.055 355;
+
+    --popover: 0.99 0.008 355;
+    --popover-foreground: 0.22 0.055 355;
+
+    /* Deep rose — primary action color */
+    --primary: 0.52 0.22 355;
+    --primary-foreground: 0.99 0 0;
+
+    /* Soft blush — secondary */
+    --secondary: 0.92 0.04 355;
+    --secondary-foreground: 0.35 0.14 355;
+
+    /* Muted blush */
+    --muted: 0.93 0.03 355;
+    --muted-foreground: 0.55 0.06 355;
+
+    /* Purple accent — dreamy complement to the rose */
+    --accent: 0.82 0.08 300;
+    --accent-foreground: 0.22 0.055 330;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.04 355;
+    --input: 0.88 0.04 355;
+    --ring: 0.52 0.22 355;
+
+    --chart-1: 0.646 0.222 355;
+    --chart-2: 0.6 0.118 20;
+    --chart-3: 0.398 0.07 355;
+    --chart-4: 0.828 0.08 20;
+    --chart-5: 0.769 0.18 355;
+
+    --sidebar: 0.97 0.015 355;
+    --sidebar-foreground: 0.22 0.055 355;
+    --sidebar-primary: 0.52 0.22 355;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.04 355;
+    --sidebar-accent-foreground: 0.35 0.14 355;
+    --sidebar-border: 0.88 0.04 355;
+    --sidebar-ring: 0.52 0.22 355;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Crimson Pro", Georgia, serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ── Floating hearts animation ── */
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.2) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float-sway {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  25% {
+    margin-left: 20px;
+  }
+  75% {
+    margin-left: -20px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px oklch(0.65 0.22 355 / 0.4),
+      0 0 40px oklch(0.65 0.22 355 / 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 30px oklch(0.65 0.22 355 / 0.7),
+      0 0 60px oklch(0.65 0.22 355 / 0.35);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.15);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes burst-heart {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--tr));
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-sway {
+  0%, 100% {
+    margin-left: 0;
+  }
+  33% {
+    margin-left: 30px;
+  }
+  66% {
+    margin-left: -30px;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes celebration-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -60px;
+  animation: float-up linear infinite, float-sway ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.yes-btn {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.yes-btn:active {
+  transform: scale(0.96);
+}
+
+.shimmer-heading {
+  background: linear-gradient(
+    90deg,
+    oklch(0.38 0.16 355),
+    oklch(0.55 0.22 340),
+    oklch(0.48 0.20 300),
+    oklch(0.60 0.22 310),
+    oklch(0.62 0.22 355),
+    oklch(0.55 0.22 340),
+    oklch(0.38 0.16 355)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-text 5s linear infinite;
+}
+
+.main-card {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+.celebration-content {
+  animation: celebration-scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
