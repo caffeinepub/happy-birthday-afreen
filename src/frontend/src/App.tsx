@@ -372,7 +372,7 @@ function ProposalScreen({ onYes }: { onYes: () => void }) {
             fontFamily: '"Fraunces", "Playfair Display", Georgia, serif',
           }}
         >
-          Happy Birthday Afreen 🎂❤️
+          Happy Birthday Afrin 🎂❤️
         </h1>
 
         {/* Decorative divider */}
@@ -547,7 +547,7 @@ function CelebrationScreen() {
               color: "oklch(0.38 0.20 330)",
             }}
           >
-            May Allah make your every wish come true, Afreen ❤️
+            May Allah make your every wish come true, Afrin ❤️
           </p>
           <p
             className="mt-3 font-body text-lg"
